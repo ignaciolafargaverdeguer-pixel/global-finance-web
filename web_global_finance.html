@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Finance & Consulting</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2f;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.1);
+      --text: #eef4ff;
+      --muted: #b6c3d9;
+      --line: rgba(255,255,255,0.12);
+      --gold: #d4af37;
+      --gold-soft: #f3d77b;
+      --blue: #7fb3ff;
+      --shadow: 0 24px 80px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(212,175,55,0.12), transparent 25%),
+        radial-gradient(circle at top right, rgba(127,179,255,0.14), transparent 30%),
+        linear-gradient(180deg, #07111f 0%, #0b1628 45%, #07111f 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7,17,31,0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand strong {
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--gold-soft);
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .hero {
+      padding: 92px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy, .hero-card, .panel, .service-card, .feature-card, .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -120px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(212,175,55,0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.3);
+      color: var(--gold-soft);
+      background: rgba(212,175,55,0.08);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 6vw, 74px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 24px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #1b1402;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.04);
+      color: white;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .mini-label {
+      color: var(--gold-soft);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 14px;
+      font-size: 28px;
+    }
+
+    .hero-card p, .hero-card li, .panel p, .panel li, .contact-card p, .feature-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hero-card ul, .panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .map-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(127,179,255,0.08), rgba(212,175,55,0.08));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .section {
+      padding: 30px 0 70px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p {
+      max-width: 560px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 30px;
+    }
+
+    .service-card {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(212,175,55,0.06), transparent 50%);
+      pointer-events: none;
+    }
+
+    .service-number {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212,175,55,0.12);
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid rgba(212,175,55,0.24);
+    }
+
+    .service-card h3, .feature-card h3, .contact-card h3, .panel h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .feature-card {
+      padding: 28px;
+    }
+
+    .feature-card strong {
+      display: block;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+
+    .contact-card {
+      padding: 30px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      padding: 24px 0 50px;
+      color: #95a6c6;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy { padding: 34px; }
+      .stats { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .nav { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 64px; }
+      h1 { font-size: 42px; }
+      .hero-copy p { font-size: 16px; }
+      .btn { width: 100%; }
+      .hero-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <strong>GLOBAL FINANCE</strong>
+        <span>& Consulting</span>
+      </div>
+      <div class="nav-links">
+        <a href="#about">Sobre nosotros</a>
+        <a href="#services">Servicios</a>
+        <a href="#partner">Colaboración</a>
+        <a href="#promotion">Promoción</a>
+        <a href="#contact">Contacto</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Your Growth, Our Commitment</div>
+          <h1>Financial strategy for ambitious companies.</h1>
+          <p>
+            Global Finance & Consulting helps businesses improve financial control,
+            strengthen administration and make smarter growth decisions with clarity,
+            trust and international vision.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Solicitar consulta</a>
+            <a class="btn btn-secondary" href="#services">Ver servicios</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>6</strong>
+              <span>core financial services</span>
+            </div>
+            <div class="stat">
+              <strong>Warsaw</strong>
+              <span>strategic Eastern Europe base</span>
+            </div>
+            <div class="stat">
+              <strong>11–50</strong>
+              <span>employees in partner company</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div>
+            <div class="mini-label">International positioning</div>
+            <h3>Built for trust, growth and long-term value.</h3>
+            <p>
+              The company vision focuses on professionalism, reliability and excellent client service,
+              with a long-term goal of becoming internationally recognized in financial and administrative support.
+            </p>
+          </div>
+          <div class="map-box">
+            <div class="mini-label">Headquarters</div>
+            <strong>Warsaw Financial District</strong>
+            <p>Warsaw, Poland</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Mission & Vision</h2>
+          <p>
+            The company mission is centered on delivering high-quality financial and administrative services,
+            helping businesses manage resources efficiently and make better financial decisions.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="mini-label">Mission</div>
+            <h3>Operational efficiency with financial intelligence.</h3>
+            <p>
+              We provide high-quality financial and administrative services that help businesses manage money,
+              optimize resources and improve internal organization with confidence.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="mini-label">Vision</div>
+            <h3>An internationally trusted financial partner.</h3>
+            <p>
+              Our goal is to become a recognized international company known for professionalism,
+              trust and excellent customer service while building safe, sustainable client growth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Core Services</h2>
+          <p>
+            A focused service portfolio designed to support business growth, compliance and day-to-day financial performance.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>Financial Consulting</h3>
+            <p>Strategic guidance to support stronger decisions, better planning and sustainable company growth.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Accounting Services</h3>
+            <p>Reliable accounting support to keep operations structured, accurate and business-ready.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>Payroll Management</h3>
+            <p>Organized payroll processes that improve efficiency and administrative control.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">04</div>
+            <h3>Tax Advisory</h3>
+            <p>Professional tax guidance to help businesses navigate obligations with confidence.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">05</div>
+            <h3>Business Administration Support</h3>
+            <p>Administrative structure and support to strengthen internal operations and coordination.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">06</div>
+            <h3>Financial Planning</h3>
+            <p>Forward-looking planning services designed to align company goals with financial reality.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partner">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Strategic Collaboration</h2>
+          <p>
+            The presentation identifies Point Finance Ubezpieczenia Oszczędności Kredyty as a collaboration target in Warsaw,
+            operating in brokerage and advisory services.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="mini-label">Target company</div>
+            <h3>Point Finance Ubezpieczenia Oszczędności Kredyty</h3>
+            <p>
+              Financial services and consulting company offering brokerage and advisory support from its office in Warsaw, Poland.
+            </p>
+            <ul>
+              <li><strong>Office:</strong> Prosta 51, 00-838 Warszawa, Poland</li>
+              <li><strong>Size:</strong> Between 11 and 50 employees</li>
+              <li><strong>Presence:</strong> Nationwide services from a Warsaw base</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="mini-label">Collaboration goals</div>
+            <h3>Why this partnership matters.</h3>
+            <ul>
+              <li>Local market expertise</li>
+              <li>Complementary financial products</li>
+              <li>Expanded service suite</li>
+              <li>Faster client acquisition</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="promotion">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Premium Promotion Strategy</h2>
+          <p>
+            The promotional concept is built around targeted acquisition, fast consultation and premium lead generation during in-fair activity.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <strong>Targeted Reach</strong>
+            <h3>LinkedIn Ads & VIP email campaigns</h3>
+            <p>Focused outreach to entrepreneurs, decision-makers and high-value prospects seeking expert financial advice.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Instant Conversion</strong>
+            <h3>QR rewards & first consultation offer</h3>
+            <p>Visitors scan a QR code to unlock a 10% discount or a complimentary first consultation, increasing immediate engagement.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Experiential Funnel</strong>
+            <h3>3-minute financial health check</h3>
+            <p>A rapid advisory session designed to impress visitors with real-time financial insight from expert consultants.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Premium Incentives</strong>
+            <h3>Exclusive raffle rewards</h3>
+            <p>Entries after consultation can win elite consulting sessions, planning guides and private workshop access.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Database Quality</strong>
+            <h3>High-value lead generation</h3>
+            <p>The strategy is built to capture qualified contacts and turn event traffic into long-term client relationships.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Brand Positioning</strong>
+            <h3>Professional, international, trustworthy</h3>
+            <p>Every touchpoint reinforces a premium brand image aligned with growth, safety and executive-level support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-card">
+          <div class="mini-label">Contact</div>
+          <h3>Start your next stage of financial growth.</h3>
+          <p>
+            Connect with Global Finance & Consulting to build stronger financial systems,
+            improve decision-making and support expansion with confidence.
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>Email</span>
+              info@globalfinance.com
+            </div>
+            <div class="contact-item">
+              <span>Phone</span>
+              +48 123 456 789
+            </div>
+            <div class="contact-item">
+              <span>Website</span>
+              www.globalfinance.com
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="mini-label">Location</div>
+          <h3>Warsaw as a strategic base.</h3>
+          <p>
+            Warsaw was selected for its role as the capital of Poland and as a key economic center in Eastern Europe,
+            offering strong growth potential and an international business environment.
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>Area</span>
+              Warsaw Financial District
+            </div>
+            <div class="contact-item">
+              <span>City</span>
+              Warsaw, Poland
+            </div>
+            <div class="contact-item">
+              <span>Positioning</span>
+              Expansion and new client reach
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Global Finance & Consulting — Premium corporate presentation website.
+  </footer>
+</body>
+</html>
